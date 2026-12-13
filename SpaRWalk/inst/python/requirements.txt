@@ -1,0 +1,8 @@
+# GRNBoost2 step (arboreto core is called directly; dask is only needed because arboreto imports it)
+arboreto==0.1.6
+dask[dataframe]==2023.5.0
+scikit-learn>=1.2
+scipy
+numpy
+pandas
+joblib

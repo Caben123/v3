@@ -1,0 +1,46 @@
+Package: SpaRWalk
+Title: Predicting Target-Induced Spatial Cell-Cell Communication Changes
+Version: 0.4.0
+Authors@R:
+    person("SpaRWalk", "Authors", role = c("aut", "cre"),
+           email = "sparwalk@example.org")
+Description: Predicts target-induced spatial cell-cell communication (CCC)
+    changes from pre-treatment single-cell and spatial transcriptomics data
+    using cell-type-specific gene regulatory networks and random walk with
+    restart (RWR). Provides unified interfaces for GRN construction
+    (SCENIC-style filtering + GRNBoost2 + prior pruning), perturbation
+    simulation with locked default parameters (alpha = 0.3, beta = 0.6,
+    tau = 0.3, k = 6), spatial slice mapping, ligand-receptor axis ranking,
+    directed cell-type-pair communication ranking (sender -> receiver), and
+    publication-style communication bubble heatmaps.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends:
+    R (>= 4.1.0)
+Imports:
+    Matrix,
+    dplyr,
+    rlang,
+    RANN,
+    ggplot2,
+    scales,
+    patchwork,
+    stats,
+    utils,
+    methods,
+    grDevices,
+    graphics,
+    grid
+Suggests:
+    circlize,
+    SeuratObject,
+    decoupleR,
+    png,
+    jsonlite,
+    ggforce,
+    ragg,
+    igraph,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
