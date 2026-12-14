@@ -220,3 +220,20 @@ res <- run_sparwalk(
 
 export_sparwalk_outputs(res, out_dir = "work/sparwalk_P034_out")
 ```
+
+---
+
+## 四、先验构建脚本、四队列复现配置与电子补充表 / Prior Construction, Reproduction & Supplementary Tables
+
+为满足论文完整可复现性要求，本仓库同步公开以下三部分资源：
+
+1. **先验数据库构建脚本（[`prior_construction/`](prior_construction/)）**：
+   - `build_curated_lr_union_v3.R`：构建 Curated LR Union（**4,785** 条配体–受体轴，含单基因与 `+` 连接的多亚基复合物）。
+   - `prepare_bridge_sources_v3.R`、`build_curated_bridge_union_v3.R`、`validate_bridge_schema_v3.R`：构建并校验 Global Signaling Bridge（**148,258** 条有向边 / **19,211** 个节点）。
+   - `build_curated_grn_union_v3.R`：构建 Full-GRN Union（**161,579** 条有向 TF–靶基因调控边）。
+2. **四大队列复现配置与运行入口（[`reproducibility/`](reproducibility/)）**：
+   - `default_params_v4.env`：Figure 2 纯前向基准锁定的统一默认参数（`alpha = 0.3, beta = 0.6, tau = 0.3, k = 6, bridge_top_k_tfs = 3, receptor_expr_min = 0.1, block_efficiency = 0.8`）。
+   - `cohorts/`：`NP137_endometrial.env`（GSE225691）、`MTAB_melanoma.env`（E-MTAB-15430）、`NSCLC_EGFR_osimertinib.env`（GSE288758）、`Murine_CT26_KRAS_G12C.env`（GSE295967/GSE295965）与汇总清单 `cohorts_manifest.tsv`。
+   - `run_cohort_sparwalk.R`：基于本仓库 `SpaRWalk` R 包的通用复现运行入口。
+3. **电子补充表格 Supplementary Tables S3–S8（[GitHub Releases](https://github.com/Caben123/v3/releases)）**：
+   - 机器可读完整数据文件打包发布于本仓库 Releases（`SpaRWalk_Supplementary_Tables_S3_S8.zip`），涵盖 Curated LR Union 与 Global Signaling Bridge 完整边表（Table S3）、NP137 / MTAB / KRAS / NSCLC 四大队列逐轴源数据（Tables S4–S7）以及 NSCLC 完整运行配置与无 GRN / 播种细胞类型清单（Table S8）。
